@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last Speaker — Lost Worlds Institute</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- API Key Modal -->
+<div class="modal-overlay" id="apiModal">
+  <div class="modal">
+    <h2>Enter Your API Key</h2>
+    <p>Last Speaker uses the Anthropic Claude API to power conversations. Your key is stored only in your browser's memory and never sent to any server other than Anthropic's.</p>
+    <input type="password" id="apiKeyInput" placeholder="sk-ant-..." />
+    <div id="apiError" class="error-msg" style="display:none;margin-bottom:0.75rem;"></div>
+    <button class="modal-btn" onclick="saveKey()">Begin ›</button>
+    <p class="modal-note">Get a key at console.anthropic.com</p>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="org-label">Lost Worlds Institute</div>
+  <h1>Last <span>Speaker</span></h1>
+  <div class="tagline">Speak with a voice across time — in languages the world has nearly forgotten</div>
+</header>
+
+<!-- Language selector -->
+<div class="language-bar">
+  <span class="lang-label">Choose a voice ›</span>
+  <button class="lang-btn active" data-lang="Chamicuro" onclick="selectLang(this)">Chamicuro</button>
+  <button class="lang-btn" data-lang="Western Aramaic" onclick="selectLang(this)">W. Aramaic</button>
+  <button class="lang-btn" data-lang="Yuchi" onclick="selectLang(this)">Yuchi</button>
+  <button class="lang-btn" data-lang="Manx" onclick="selectLang(this)">Manx</button>
+  <button class="lang-btn" data-lang="Coptic" onclick="selectLang(this)">Coptic</button>
+  <button class="lang-btn" data-lang="Warlpiri" onclick="selectLang(this)">Warlpiri</button>
+  <button class="lang-btn" data-lang="Akkadian" onclick="selectLang(this)">Akkadian</button>
+  <button class="lang-btn" data-lang="Muscogee" onclick="selectLang(this)">Muscogee</button>
+</div>
+
+<div class="chat-container">
+  <div class="disclaimer">
+    ⚠ These conversations are AI-generated. Claude does not speak these languages natively. Responses are approximations based on documented linguistic records, intended to spark curiosity and honor these languages — not to replace scholarly sources or native speakers.
+  </div>
+
+  <div class="messages" id="messages">
+    <div class="empty-state" id="emptyState">
+      <span class="glyph">𓂀</span>
+      <p>Ask anything — a greeting, a word for rain, what the sky looks like at dusk. Listen to what remains.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Input -->
+<div class="input-area">
+  <div class="input-inner">
+    <textarea id="userInput" placeholder="Say something… ask a question, a word, a feeling." rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send ›</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
